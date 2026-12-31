@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { src } from "../sessions.js";
 
-// A picture that turns through a session's stills: with the scroll if `scroll` is set,
-// and with the mouse as it moves across.
-export default function Flip({ session, scroll = false, eager = false, className = "", style }) {
-  const box = useRef(null), over = useRef(false);
+// A picture that turns through a session's stills as the mouse moves across it.
+// Without a mouse, it turns as you scroll past.
+export default function Flip({ session, eager = false, className = "", style }) {
+  const box = useRef(null);
   const [at, setAt] = useState(0);
   // The other stills only load once the picture is getting close
   const [near, setNear] = useState(false);
@@ -17,11 +17,10 @@ export default function Flip({ session, scroll = false, eager = false, className
   }, []);
 
   useEffect(() => {
-    if (!scroll || !near || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!near || matchMedia("(hover: hover), (prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
     const turn = () => {
       frame = 0;
-      if (over.current) return;
       const { top, height } = box.current.getBoundingClientRect();
       // 0 when the picture's middle reaches three quarters down the window, 1 when it reaches the top quarter
       const through = (innerHeight * 0.75 - (top + height / 2)) / (innerHeight * 0.5);
@@ -30,15 +29,14 @@ export default function Flip({ session, scroll = false, eager = false, className
     const ask = () => { frame ||= requestAnimationFrame(turn); };
     addEventListener("scroll", ask, { passive: true });
     return () => { removeEventListener("scroll", ask); cancelAnimationFrame(frame); };
-  }, [scroll, near, stills.length]);
+  }, [near, stills.length]);
 
   const move = (e) => {
     if (e.pointerType !== "mouse") return;
-    over.current = true;
     const { left, width } = box.current.getBoundingClientRect();
     setAt(Math.max(0, Math.min(stills.length - 1, Math.floor(((e.clientX - left) / width) * stills.length))));
   };
-  const leave = () => { over.current = false; if (!scroll) setAt(0); };
+  const leave = (e) => { if (e.pointerType === "mouse") setAt(0); };
 
   return (
     <div ref={box} className={`flip ${className}`} style={style} onPointerMove={move} onPointerLeave={leave}>

@@ -1,5 +1,4 @@
-import "@fontsource/sorts-mill-goudy/latin-400.css";
-import "@fontsource/sorts-mill-goudy/latin-400-italic.css";
+import "@fontsource-variable/newsreader/opsz.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter } from "react-router";

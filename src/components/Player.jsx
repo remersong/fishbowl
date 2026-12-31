@@ -19,7 +19,7 @@ export default function Player({ session, style }) {
   return (
     <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${session.artist}, ${session.minutes} minutes`} className="group relative block w-full cursor-pointer text-left">
       <Flip session={session} eager className="aspect-video w-full" style={style} />
-      <span className="absolute bottom-3 left-3 flex items-center gap-2.5 bg-white py-2 pr-4 pl-3.5 leading-none text-black transition-colors group-hover:bg-cloth group-hover:text-white sm:bottom-5 sm:left-5">
+      <span className="absolute bottom-4 left-4 flex items-center gap-2.5 bg-white py-2.5 pr-4 pl-3.5 leading-none transition-colors group-hover:bg-green group-hover:text-white sm:bottom-6 sm:left-6">
         <svg viewBox="0 0 12 14" className="w-2.5" fill="currentColor" aria-hidden="true"><path d="M0 0v14l12-7z" /></svg>
         Play, {session.minutes} min
       </span>
