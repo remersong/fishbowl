@@ -1,4 +1,5 @@
 import { useParams } from "react-router";
+import Paper from "../components/Paper.jsx";
 import Player from "../components/Player.jsx";
 import SessionLink from "../components/SessionLink.jsx";
 import Songs from "../components/Songs.jsx";
@@ -15,30 +16,35 @@ export default function Session() {
   return (
     <>
       <title>{`${session.artist} | Fish Bowl`}</title>
-      {/* the key gives each session a fresh player, so the last video stops */}
-      <div className="mx-auto max-w-[max(20rem,calc((100svh-12.5rem)*16/9))]">
-        <Player key={slug} session={session} style={{ viewTransitionName: "plate" }} />
+      <div className="gutters flex flex-wrap items-end justify-between gap-x-10 gap-y-3 pt-6 pb-8 sm:pt-12 sm:pb-12">
+        <h1 className="type-title">{session.artist}</h1>
+        <p className="sm:text-right">{session.place}<br />{monthOf(session)}</p>
+      </div>
 
-        <div className="mt-6 grid gap-x-8 gap-y-10 sm:mt-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h1 className="type-title">{session.artist}</h1>
-            <p className="mt-2 text-neutral-600">{session.place}<br />{monthOf(session)}</p>
-          </div>
-          <section aria-label="Songs" className="lg:col-span-4">
-            <Songs key={slug} session={session} />
-            {session.bandcamp && <p className="mt-4"><a href={session.bandcamp.url} className="link">{session.artist} on Bandcamp</a></p>}
-          </section>
-          <dl className="space-y-3 lg:col-span-3 lg:pt-1.5 lg:pl-6">
-            {Object.entries(session.credits).map(([role, name]) => (
-              <div key={role}><dt className="text-neutral-600">{role}</dt><dd>{name}</dd></div>
-            ))}
-          </dl>
+      {/* the video, laid on the place's paper shape */}
+      <div className="relative py-[4.5vw]">
+        <Paper key={slug} shape={session.art.shape} className="absolute inset-0 h-full w-full text-blue" />
+        {/* the key gives each session a fresh player, so the last video stops */}
+        <div className="relative mx-auto w-[min(84vw,calc((100svh-7rem)*16/9))]">
+          <Player key={slug} session={session} style={{ viewTransitionName: "plate" }} />
         </div>
       </div>
 
-      <section aria-labelledby="more" className="mt-28 sm:mt-40">
-        <h2 id="more" className="mb-6 text-xl tracking-tight">More sessions</h2>
-        <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-3">
+      <div className="gutters mt-12 grid gap-x-16 gap-y-12 sm:mt-20 lg:grid-cols-12">
+        <section aria-label="Songs" className="lg:col-span-8">
+          <Songs key={slug} session={session} />
+          {session.bandcamp && <p className="mt-7"><a href={session.bandcamp.url} className="link">{session.artist} on Bandcamp</a></p>}
+        </section>
+        <dl className="space-y-4 lg:col-span-4 lg:pt-3">
+          {Object.entries(session.credits).map(([role, name]) => (
+            <div key={role}><dt>{role}</dt><dd className="font-bold">{name}</dd></div>
+          ))}
+        </dl>
+      </div>
+
+      <section aria-labelledby="more" className="gutters mt-28 sm:mt-40">
+        <h2 id="more" className="type-head mb-7 sm:mb-10">More sessions</h2>
+        <ul className="grid gap-x-5 gap-y-10 sm:grid-cols-3">
           {more.map((s) => <li key={s.slug}><SessionLink session={s} /></li>)}
         </ul>
       </section>

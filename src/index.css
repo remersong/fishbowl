@@ -1,30 +1,55 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Newsreader Variable", Georgia, serif;
-  --color-green: #0b4d30;
+  --font-sans: "Piazzolla Variable", Georgia, serif;
+  --color-blue: #1e46d2;
+  --color-sky: #c9d6ff;
 }
 
 @layer base {
-  body { @apply bg-white text-black antialiased; font-size: 1.0625rem; line-height: 1.5; font-optical-sizing: auto; text-wrap: pretty; }
-  h1, h2, h3 { font-weight: 400; text-wrap: balance; }
-  :focus-visible { outline: 2px solid var(--color-green); outline-offset: 4px; }
-  ::selection { background: var(--color-green); color: #fff; }
+  body { @apply bg-white text-black antialiased; font-size: 1.125rem; line-height: 1.45; font-optical-sizing: auto; text-wrap: pretty; overflow-x: clip; }
+  h1, h2, h3 { font-weight: 800; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 4px; }
+  ::selection { background: var(--color-blue); color: #fff; }
 }
 
-/* Two sizes of type above the text size, and no more */
-@utility type-title { font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--color-green); }
-@utility type-lead { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.35; letter-spacing: -0.01em; }
-@utility link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; &:hover { color: var(--color-green); } }
+@utility gutters { padding-inline: clamp(1.25rem, 4.5vw, 4.5rem); }
+@utility type-title { font-size: clamp(3rem, 8.5vw, 8.5rem); line-height: 0.92; letter-spacing: -0.025em; word-spacing: 0.1em; font-weight: 800; }
+@utility type-head { font-size: clamp(2.125rem, 4.6vw, 4.5rem); line-height: 1; letter-spacing: -0.02em; word-spacing: 0.1em; font-weight: 800; }
+@utility type-lead { font-size: clamp(1.5rem, 3vw, 2.75rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; }
+@utility type-name { font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.1; letter-spacing: -0.01em; word-spacing: 0.08em; font-weight: 800; }
+@utility link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; &:hover { color: var(--color-blue); } }
 
-.flip { position: relative; overflow: hidden; background: #f1f2f1; }
-.flip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 350ms; }
+/* Cut paper. Three cuts of the same shape, shown in turn like stop-motion:
+   a few turns when it first appears, then only while you're on it */
+.paper { display: block; overflow: hidden; }
+.paper g { opacity: 0; animation: cut 0.6s steps(1) 6; }
+.paper g:nth-child(1) { opacity: 1; animation-name: cut-first; }
+.paper g:nth-child(2) { animation-delay: 0.2s; }
+.paper g:nth-child(3) { animation-delay: 0.4s; }
+:is(a, button, .wobbles):is(:hover, :focus-visible) .paper g { animation-name: cut-on; animation-iteration-count: infinite; }
+:is(a, button, .wobbles):is(:hover, :focus-visible) .paper g:nth-child(1) { animation-name: cut-first-on; }
+@keyframes cut { 0% { opacity: 1; } 33.4%, 100% { opacity: 0; } }
+@keyframes cut-on { 0% { opacity: 1; } 33.4%, 100% { opacity: 0; } }
+@keyframes cut-first { 0% { opacity: 1; } 33.4%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes cut-first-on { 0% { opacity: 1; } 33.4%, 99% { opacity: 0; } 100% { opacity: 1; } }
+
+/* The artist stays put while the real place opens up behind them */
+.collage { position: relative; overflow: hidden; }
+.collage > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.collage img { object-fit: cover; }
+.collage .place { clip-path: circle(0% at var(--at) 45%); transition: clip-path 550ms cubic-bezier(0.3, 0, 0.1, 1); }
+a:is(:hover, :focus-visible) .collage .place, .collage.open .place { clip-path: circle(125% at var(--at) 45%); }
+
+.flip { position: relative; overflow: hidden; background: var(--color-sky); }
+.flip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 300ms; }
 .flip img.on { opacity: 1; }
 
 /* A picture you open carries over to the page it opens */
-::view-transition-group(plate) { animation-duration: 380ms; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+::view-transition-group(plate) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
 @media (prefers-reduced-motion: reduce) {
-  .flip img { transition: none; }
+  .paper g { animation: none !important; }
+  .flip img, .collage .place { transition: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

@@ -1,6 +1,7 @@
 import { useState } from "react";
+import Paper from "../components/Paper.jsx";
 
-const field = "mt-1.5 block w-full border border-neutral-400 px-3 py-2.5 focus:border-green";
+const field = "mt-1.5 block w-full border-2 border-black bg-white px-3.5 py-3 font-normal focus:border-blue";
 
 export default function Contact() {
   const [state, setState] = useState("idle"); // idle, sending, sent
@@ -23,21 +24,24 @@ export default function Contact() {
   }
 
   return (
-    <div className="grid gap-x-8 gap-y-10 pt-8 sm:pt-16 lg:grid-cols-12">
+    <div className="gutters grid gap-x-5 gap-y-9 pt-6 sm:pt-12 lg:grid-cols-2">
       <title>Contact | Fish Bowl</title>
-      <h1 className="type-title lg:col-span-4">Contact</h1>
-      <div className="max-w-xl lg:col-start-5 lg:col-end-10">
+      <div className="flex flex-col gap-10">
+        <h1 className="type-title">Contact</h1>
+        <Paper shape="laurel" fit="xMinYMid meet" className="mt-16 hidden w-3/4 overflow-visible! text-blue lg:block" />
+      </div>
+      <div className="max-w-2xl lg:pt-5">
         {state === "sent" ? (
           <p role="status" className="type-lead">Thanks, we got your message.</p>
         ) : (
           <form onSubmit={send} className="space-y-6">
-            <label className="block">Name<input name="name" required maxLength={100} autoComplete="name" className={field} /></label>
-            <label className="block">Email<input name="email" type="email" required maxLength={200} autoComplete="email" className={field} /></label>
-            <label className="block">Message<textarea name="message" required maxLength={5000} rows={7} className={field} /></label>
+            <label className="block font-bold">Name<input name="name" required maxLength={100} autoComplete="name" className={field} /></label>
+            <label className="block font-bold">Email<input name="email" type="email" required maxLength={200} autoComplete="email" className={field} /></label>
+            <label className="block font-bold">Message<textarea name="message" required maxLength={5000} rows={7} className={field} /></label>
             {/* a trap for bots, see worker/index.js */}
             <div className="hidden" aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div>
             {error && <p role="alert" className="text-red-700">{error}</p>}
-            <button disabled={state === "sending"} className="cursor-pointer bg-green px-6 py-3 text-white transition-colors hover:bg-black disabled:opacity-60">
+            <button disabled={state === "sending"} className="cursor-pointer bg-blue px-6 py-3.5 text-lg font-bold text-white transition-colors hover:bg-black disabled:opacity-60">
               {state === "sending" ? "Sending" : "Send message"}
             </button>
           </form>

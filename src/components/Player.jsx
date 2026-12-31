@@ -1,28 +1,17 @@
 import { useState } from "react";
 import Flip from "./Flip.jsx";
+import PlayLabel from "./PlayLabel.jsx";
+import Video from "./Video.jsx";
 
-// Shows the stills until you press play. YouTube only loads after that.
+// Shows the stills until you press play
 export default function Player({ session, style }) {
   const [playing, setPlaying] = useState(false);
 
-  if (playing) {
-    return (
-      <iframe
-        className="block aspect-video w-full bg-black"
-        src={`https://www.youtube-nocookie.com/embed/${session.video}?autoplay=1&rel=0&playsinline=1`}
-        title={`${session.artist}, live at ${session.place}`}
-        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-        allowFullScreen
-      />
-    );
-  }
+  if (playing) return <Video session={session} className="relative aspect-video w-full" />;
   return (
     <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${session.artist}, ${session.minutes} minutes`} className="group relative block w-full cursor-pointer text-left">
       <Flip session={session} eager className="aspect-video w-full" style={style} />
-      <span className="absolute bottom-4 left-4 flex items-center gap-2.5 bg-white py-2.5 pr-4 pl-3.5 leading-none transition-colors group-hover:bg-green group-hover:text-white sm:bottom-6 sm:left-6">
-        <svg viewBox="0 0 12 14" className="w-2.5" fill="currentColor" aria-hidden="true"><path d="M0 0v14l12-7z" /></svg>
-        Play, {session.minutes} min
-      </span>
+      <PlayLabel minutes={session.minutes} className="absolute bottom-0 left-0 bg-white group-hover:bg-blue group-hover:text-white" />
     </button>
   );
 }

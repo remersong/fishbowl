@@ -1,4 +1,4 @@
-import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/piazzolla/opsz.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter } from "react-router";

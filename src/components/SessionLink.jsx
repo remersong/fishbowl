@@ -1,15 +1,15 @@
 import { Link, useViewTransitionState } from "react-router";
-import Flip from "./Flip.jsx";
+import Collage from "./Collage.jsx";
 
-// A session's picture with its caption. Opening it carries the picture over to the session's page.
-export default function SessionLink({ session, shape = "aspect-video" }) {
+// A session's collage with its caption. Opening it carries the picture over to the session's page.
+export default function SessionLink({ session, size = "h-[clamp(15rem,34vw,34rem)]" }) {
   const to = `/sessions/${session.slug}`;
   const opening = useViewTransitionState(to);
   return (
     <Link to={to} viewTransition className="group block">
-      <Flip session={session} className={shape} style={opening ? { viewTransitionName: "plate" } : undefined} />
-      <h3 className="mt-3 text-xl leading-snug tracking-tight group-hover:text-green">{session.artist}</h3>
-      <p className="text-neutral-600">{session.place}</p>
+      <Collage {...session.art} className={size} style={opening ? { viewTransitionName: "plate" } : undefined} />
+      <h3 className="type-name mt-3.5 group-hover:text-blue">{session.artist}</h3>
+      <p>{session.place}</p>
     </Link>
   );
 }
