@@ -6,22 +6,26 @@ export default function Songs({ session }) {
   const [open, setOpen] = useState(null);
 
   return (
-    <ol className="space-y-1">
+    <ol>
       {session.songs.map((song, n) => {
         const links = listen[session.slug]?.[song];
-        if (!links) return <li key={song} className="py-1">{song}</li>;
+        if (!links) return <li key={song} className="type-head py-2">{song}</li>;
 
         const isOpen = open === song, id = `links-${n}`;
         return (
           <li key={song}>
-            <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(isOpen ? null : song)} className="flex w-full cursor-pointer items-baseline justify-between gap-4 py-1 text-left underline-offset-4 hover:underline">
-              {song}<span aria-hidden="true">{isOpen ? "−" : "+"}</span>
+            <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(isOpen ? null : song)} className={`type-head flex w-full cursor-pointer items-baseline justify-between gap-6 py-2 text-left hover:text-cloth ${isOpen ? "text-cloth" : ""}`}>
+              {song}
+              <svg viewBox="0 0 20 20" aria-hidden="true" className="w-5 shrink-0 self-center" stroke="currentColor" strokeWidth="1.4"><path d={isOpen ? "M2 10h16" : "M2 10h16M10 2v16"} /></svg>
             </button>
-            <ul id={id} hidden={!isOpen} className="space-y-1 pt-1 pb-4 pl-4">
-              {Object.entries(links).map(([service, url]) => (
-                <li key={service}><a href={url} target="_blank" rel="noreferrer" className="text-neutral-600 underline underline-offset-4 hover:text-black">{service}</a></li>
-              ))}
-            </ul>
+            {/* opens by growing, so you see where the links came from */}
+            <div id={id} inert={!isOpen} className={`grid transition-[grid-template-rows] duration-250 ease-out motion-reduce:transition-none ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+              <ul className="flex flex-wrap gap-x-6 gap-y-1 overflow-hidden">
+                {Object.entries(links).map(([service, url]) => (
+                  <li key={service} className="pt-1 pb-3"><a href={url} target="_blank" rel="noreferrer" className="link">{service}</a></li>
+                ))}
+              </ul>
+            </div>
           </li>
         );
       })}

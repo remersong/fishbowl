@@ -15,7 +15,9 @@ Live at https://fishbowl.remersong.workers.dev
 | `src/sessions.js` | every session. Add new ones here, and the pages update |
 | `src/listen.js` | streaming links for each released song |
 | `src/pages/` | one file per page |
-| `src/index.css` | font and base text styles |
+| `src/index.css` | colours, type sizes and the bookcloth |
+| `src/components/Flip.jsx` | pictures that turn through a session's stills |
+| `src/components/Fish.jsx` | the flipbook in the corner |
 | `public/sessions/` | the stills |
 | `worker/index.js` | the backend: `POST /api/contact` |
 | `migrations/` | database tables |
