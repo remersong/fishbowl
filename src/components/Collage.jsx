@@ -7,10 +7,9 @@ const PAPERS = {
   blue: "bg-blue text-white",
   black: "bg-black text-blue",
   sky: "bg-sky text-blue",
-  white: "bg-blue text-sky",
 };
 
-// An artist cut out of their own video, on paper. Move over it and the real place opens up behind them.
+// Only used on the About page, where the art is made once. An artist cut out of their own video, on paper. Move over it and the real place opens up behind them.
 // Without a mouse, it opens while it's in the middle of the screen.
 export default function Collage({ shape, cut, paper, className = "", style }) {
   const box = useRef(null);

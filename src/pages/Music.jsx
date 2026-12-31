@@ -2,6 +2,9 @@ import { Link } from "react-router";
 import Paper from "../components/Paper.jsx";
 import { sessions } from "../sessions.js";
 
+// The paper behind the sleeves, in turn
+const SHAPES = ["laurel", "trees", "eucalyptus"];
+
 const records = sessions.filter((s) => s.bandcamp);
 
 export default function Music() {
@@ -10,10 +13,10 @@ export default function Music() {
       <title>Music | Fish Bowl</title>
       <h1 className="type-title mb-9 sm:mb-16">Music</h1>
       <ul className="grid gap-x-5 gap-y-12 sm:grid-cols-2 sm:gap-y-16 lg:grid-cols-3">
-        {records.map(({ slug, artist, bandcamp, art }, n) => (
+        {records.map(({ slug, artist, bandcamp }, n) => (
           <li key={slug}>
             <div className={`wobbles relative p-[13%] ${n % 2 ? "bg-blue text-white" : "bg-sky text-blue"}`}>
-              <Paper shape={art.shape} className="absolute inset-0 h-full w-full" />
+              <Paper shape={SHAPES[n % SHAPES.length]} className="absolute inset-0 h-full w-full" />
               {/* just the sleeve, with a play button */}
               <iframe
                 className="relative aspect-square w-full"

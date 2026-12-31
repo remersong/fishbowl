@@ -11,8 +11,8 @@ def leaf(x,y,l,w,a):
 def curve(f,a,b,n=60): return [(x,f(x)) for x in np.linspace(a,b,n)]
 sun=lambda x,y,r: A.scale(Point(x,y).buffer(r),1.04,.96)
 S={}
-# San Vicente Mountain Park: a ridge, and the sun low behind it
-S["hills"]=(1600,[Polygon(curve(lambda x:720-170*math.exp(-((x-330)/230)**2)-110*math.exp(-((x-1330)/210)**2)-50*math.exp(-((x-900)/160)**2),-40,1640,80)+[(1640,1060),(-40,1060)]),sun(800,390,255)])
+# Hills
+S["hills"]=(1600,[Polygon(curve(lambda x:720-170*math.exp(-((x-330)/230)**2)-110*math.exp(-((x-1330)/210)**2)-50*math.exp(-((x-900)/160)**2),-40,1640,80)+[(1640,1060),(-40,1060)])])
 # Devils Gate Reservoir: eucalyptus hanging over the water
 tw=LineString([(500,-30),(480,300),(530,600),(500,960)]).buffer(15)
 S["eucalyptus"]=(1000,[rnd(U([tw]+[leaf(495+(8 if k%2 else -8),70+k*84,440-k*10,46,(28 if k%2 else 152)+(k%3)*7) for k in range(10)]),5,3)])
@@ -36,6 +36,8 @@ S["tunnel"]=(1000,[arch(455).difference(arch(345)),arch(270).difference(arch(170
 # Will Rogers State Beach
 def wave(y,ph,h): return Polygon(curve(lambda x:y-44*math.sin(x/88+ph)-12*math.sin(x/33),-40,1640,140)+[(x,y+h-40*math.sin(x/94+ph+.5)) for x in np.linspace(1640,-40,140)])
 S["waves"]=(1600,[sun(370,270,185),wave(520,0,85),wave(690,1.6,90),wave(865,3.1,95)])
+# The sun on the home page
+S["sun"]=(1000,[sun(500,500,455)])
 # The edge of the footer
 S["edge"]=(1600,[Polygon(curve(lambda x:50-22*math.sin(x/120)-10*math.sin(x/47),-20,1620,140)+[(1620,600),(-20,600)])])
 # A play button
@@ -51,6 +53,7 @@ def d(g,seed):
             for i,p in enumerate(P): b=m(p,P[(i+1)%n]); s+=f"Q{p[0]:.0f} {p[1]:.0f} {b[0]:.0f} {b[1]:.0f}"
             out.append(s+"Z")
     return "".join(out)
-R={k:{"width":w,"cuts":["".join(d(g,s*100+i) for i,g in enumerate(v)) for s in range(3)]} for k,(w,v) in S.items()}
+KEEP=("sun","hills","eucalyptus","laurel","trees","waves","edge","play")
+R={k:{"width":w,"cuts":["".join(d(g,s*100+i) for i,g in enumerate(v)) for s in range(3)]} for k,(w,v) in S.items() if k in KEEP}
 import sys
-open(sys.argv[1],"w").write("// Placeholder art, waiting for Owen's: one cut-paper shape for each place, 1000 tall and `width` wide.\n// Each has three slightly different cuts, so it can wobble like stop-motion (see Paper.jsx).\n\nexport const shapes = "+json.dumps(R,indent=1)+";\n")
+open(sys.argv[1],"w").write("// Placeholder art, waiting for Owen's: a few cut-paper shapes the whole site shares, 1000 tall and `width` wide.\n// Each has three slightly different cuts, so it can wobble like stop-motion (see Paper.jsx).\n\nexport const shapes = "+json.dumps(R,indent=1)+";\n")

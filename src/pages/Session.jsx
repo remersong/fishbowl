@@ -21,9 +21,9 @@ export default function Session() {
         <p className="sm:text-right">{session.place}<br />{monthOf(session)}</p>
       </div>
 
-      {/* the video, laid on the place's paper shape */}
+      {/* the video, laid on paper: hills or waves, turn about */}
       <div className="relative py-[4.5vw]">
-        <Paper key={slug} shape={session.art.shape} className="absolute inset-0 h-full w-full text-blue" />
+        <Paper key={slug} shape={session.number % 2 ? "waves" : "hills"} className="absolute inset-0 h-full w-full text-blue" />
         {/* the key gives each session a fresh player, so the last video stops */}
         <div className="relative mx-auto w-[min(84vw,calc((100svh-7rem)*16/9))]">
           <Player key={slug} session={session} style={{ viewTransitionName: "plate" }} />

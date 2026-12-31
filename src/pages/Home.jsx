@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import Flip from "../components/Flip.jsx";
 import Paper from "../components/Paper.jsx";
 import PlayLabel from "../components/PlayLabel.jsx";
 import SessionLink from "../components/SessionLink.jsx";
@@ -7,7 +8,6 @@ import Video from "../components/Video.jsx";
 import { monthOf, sessions } from "../sessions.js";
 
 const [latest, ...older] = sessions;
-const picture = "absolute inset-0 h-full w-full";
 
 export default function Home() {
   const [playing, setPlaying] = useState(false);
@@ -22,19 +22,16 @@ export default function Home() {
             <Video session={latest} className="mx-auto aspect-video w-full max-w-[calc((100svh-6rem)*16/9)]" />
           </>
         ) : (
-          // The name goes behind the artist's head, one word on each side. On a phone it sits above them.
-          <div className="wobbles relative overflow-x-clip pt-[23vw] sm:h-[min(52vw,calc(100svh-5.5rem))] sm:pt-0">
-            <div className="relative aspect-square sm:absolute sm:inset-0 sm:aspect-auto">
-              <Paper shape={latest.art.shape} fit="xMidYMin slice" className={`${picture} text-blue`} />
-            </div>
-            <h1 className="gutters absolute inset-x-0 top-0 flex justify-between text-[21vw] leading-[0.85] font-extrabold tracking-[-0.045em] sm:top-[19%] sm:text-[15.5vw]">
+          // The art here is always the same. Only the photo changes, to the latest session's.
+          <div className="wobbles relative overflow-x-clip">
+            <Paper shape="hills" fit="xMidYMax slice" className="absolute inset-x-0 bottom-0 h-[72%] w-full text-blue" />
+            <Paper shape="sun" className="absolute top-[0.5vw] left-1/2 hidden w-[25vw] -translate-x-1/2 text-blue sm:block" />
+            <h1 className="gutters relative flex justify-between text-[21vw] leading-[0.85] font-extrabold tracking-[-0.045em] sm:text-[15.5vw]">
               <span>Fish</span> <span>Bowl</span> <span className="sr-only">Sessions</span>
             </h1>
-            <div className="absolute inset-x-0 bottom-0 aspect-square sm:inset-0 sm:aspect-auto">
-              <img src={`/cutouts/${latest.art.cut[0]}.webp`} alt={`${latest.artist} at ${latest.place}`} fetchPriority="high" className={`${picture} object-cover object-top`} />
-            </div>
-            <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${latest.artist}, ${latest.minutes} minutes`} className="group absolute inset-0 cursor-pointer">
-              <PlayLabel minutes={latest.minutes} name={latest.artist} className="absolute bottom-0 left-0 bg-white group-hover:bg-black group-hover:text-white" />
+            <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${latest.artist}, ${latest.minutes} minutes`} className="group relative mx-auto mt-[2vw] block w-[88vw] cursor-pointer text-left sm:-mt-[1vw] sm:w-[min(62vw,calc((100svh-6rem-13vw)*16/9))]">
+              <Flip session={latest} eager className="cut-1 aspect-video w-full" />
+              <PlayLabel minutes={latest.minutes} name={latest.artist} className="absolute bottom-[6%] left-[4%] bg-white group-hover:bg-black group-hover:text-white" />
             </button>
           </div>
         )}
@@ -53,8 +50,8 @@ export default function Home() {
           <h2 id="recent" className="type-head">Recent sessions</h2>
           <Link to="/sessions" viewTransition className="link">All sessions</Link>
         </div>
-        <ul className="grid gap-x-5 gap-y-10 sm:grid-cols-5 sm:gap-y-14">
-          {older.slice(0, 4).map((s, n) => <li key={s.slug} className={n % 3 ? "sm:col-span-2" : "sm:col-span-3"}><SessionLink session={s} size="h-[clamp(20rem,38vw,38rem)]" /></li>)}
+        <ul className="grid gap-x-5 gap-y-10 sm:grid-cols-2 sm:gap-y-14">
+          {older.slice(0, 4).map((s) => <li key={s.slug}><SessionLink session={s} /></li>)}
         </ul>
       </section>
     </>
