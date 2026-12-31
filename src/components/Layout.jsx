@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from "react-router";
 import { YOUTUBE } from "../sessions.js";
 
@@ -20,7 +20,7 @@ export default function Layout() {
           ))}
         </nav>
       </header>
-      <main className="flex-1 pt-4 pb-24 sm:pt-8 sm:pb-32"><Outlet /></main>
+      <main className="flex-1 pt-4 pb-24 sm:pt-8 sm:pb-32"><Suspense><Outlet /></Suspense></main>
       <footer className="flex justify-between border-t border-neutral-200 py-8 text-sm">
         <p>Fish Bowl Sessions</p>
         <a href={YOUTUBE} className="underline-offset-4 hover:underline">YouTube</a>

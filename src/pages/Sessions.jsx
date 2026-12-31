@@ -1,7 +1,9 @@
 import { Link } from "react-router";
-import { sessions, still } from "../sessions.js";
+import Photo from "../components/Photo.jsx";
+import { useSessions } from "../sessions.js";
 
 export default function Sessions() {
+  const sessions = useSessions();
   return (
     <>
       <title>Sessions | Fish Bowl</title>
@@ -10,7 +12,7 @@ export default function Sessions() {
         {sessions.map((s) => (
           <li key={s.slug}>
             <Link to={`/sessions/${s.slug}`} className="block">
-              <img src={still(s)} width="1280" height="720" alt="" loading="lazy" className="aspect-4/5 w-full object-cover" style={{ objectPosition: s.focus }} />
+              <Photo session={s} className="aspect-4/5" />
               <h2 className="mt-3 text-base sm:text-lg">{s.artist}</h2>
               <p className="text-sm text-neutral-600 sm:text-base">{s.place}</p>
             </Link>

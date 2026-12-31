@@ -9,10 +9,15 @@ export default defineConfig(({ mode }) => ({
 		name: "fishbowl",
 		compatibilityDate: "2026-12-01",
 		entrypoint: "worker/index.js",
-		// Everything outside /api is the React app
-		assets: { notFoundHandling: "single-page-application", runWorkerFirst: ["/api/*"] },
+		// Everything else is the React app
+		assets: { notFoundHandling: "single-page-application", runWorkerFirst: ["/api/*", "/photos/*"] },
 		env: {
 			DB: bindings.d1({ name: "fishbowl", id: mode === "development" ? LOCAL_DB : LIVE_DB }),
+			// The admin's login, from Cloudflare Access. Until both are filled in, the live admin stays shut.
+			ACCESS_TEAM: bindings.text(""),
+			ACCESS_AUD: bindings.text(""),
+			// Lets the admin read a video's date, length and description. Locally it goes in .dev.vars
+			YOUTUBE_KEY: bindings.secret(),
 			// Contact form: 5 messages a minute from one address
 			CONTACT_LIMIT: bindings.rateLimit({ namespace: "1001", simple: { limit: 5, period: 60 } }),
 		},

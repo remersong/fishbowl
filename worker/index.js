@@ -1,4 +1,6 @@
-// The backend. For now it only takes messages from the contact form and saves them.
+// The backend: the sessions the site shows, uploaded photos, the contact form, and the admin (worker/admin.js).
+import { admin } from "./admin.js";
+import { tidy } from "./session.js";
 
 const LIMITS = { name: 100, email: 200, message: 5000 };
 
@@ -27,10 +29,25 @@ async function contact(request, env) {
   return Response.json({ ok: true }, { status: 201 });
 }
 
+async function sessions(env) {
+  const { results } = await env.DB.prepare("SELECT slug, data FROM sessions WHERE status = 'live' AND deleted_at IS NULL ORDER BY json_extract(data, '$.date') DESC, id DESC").all();
+  // no-cache means "ask each time", so a published session shows straight away
+  return Response.json(results.map(({ slug, data }) => ({ slug, ...tidy(JSON.parse(data)) })), { headers: { "cache-control": "no-cache" } });
+}
+
+async function photo(id, env) {
+  const row = await env.DB.prepare("SELECT type, data FROM photos WHERE id = ?").bind(id).first();
+  if (!row) return new Response("Not found.", { status: 404 });
+  return new Response(new Uint8Array(row.data), { headers: { "content-type": row.type, "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff" } });
+}
+
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url), { pathname } = url;
     if (pathname === "/api/contact") return contact(request, env);
+    if (pathname === "/api/sessions") return sessions(env);
+    if (pathname.startsWith("/api/admin/")) return admin(request, env, url);
+    if (pathname.startsWith("/photos/")) return photo(pathname.slice(8), env);
     return Response.json({ error: "Not found." }, { status: 404 });
   },
 };

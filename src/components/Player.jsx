@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { still } from "../sessions.js";
+import Photo from "./Photo.jsx";
 
 // Shows the still until you press play. YouTube only loads after that.
 export default function Player({ session }) {
@@ -18,7 +18,7 @@ export default function Player({ session }) {
   }
   return (
     <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${session.artist}`} className="relative block w-full cursor-pointer">
-      <img src={still(session)} width="1280" height="720" alt="" className="aspect-video w-full object-cover" />
+      <Photo session={session} eager className="aspect-video" />
       <span className="absolute bottom-4 left-4 bg-white px-4 py-2 text-sm sm:bottom-6 sm:left-6">Play</span>
     </button>
   );

@@ -13,6 +13,7 @@
     "messages:live": "cf d1 query f4d50dd3-6791-48ce-8ebc-dcfbfe57cbf1 --sql \"SELECT * FROM messages ORDER BY id DESC\""
   },
   "dependencies": {
+    "jose": "^6.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.5"

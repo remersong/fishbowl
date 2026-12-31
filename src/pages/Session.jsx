@@ -1,10 +1,10 @@
 import { Link, useParams } from "react-router";
-import Player from "../components/Player.jsx";
-import Songs from "../components/Songs.jsx";
-import { monthOf, sessions } from "../sessions.js";
+import SessionView from "../components/SessionView.jsx";
+import { useSessions } from "../sessions.js";
 import NotFound from "./NotFound.jsx";
 
 export default function Session() {
+  const sessions = useSessions();
   const { slug } = useParams();
   const at = sessions.findIndex((s) => s.slug === slug);
   if (at < 0) return <NotFound />;
@@ -13,30 +13,8 @@ export default function Session() {
   return (
     <>
       <title>{`${session.artist} | Fish Bowl`}</title>
-      {/* the key gives each session a fresh player, so the last video stops */}
-      <Player key={slug} session={session} />
-
-      <div className="mt-8 grid gap-12 sm:mt-12 lg:grid-cols-2">
-        <div>
-          <h1>{session.artist}</h1>
-          <p className="mt-3 text-neutral-600">{session.place}, {monthOf(session)}</p>
-        </div>
-        <div className="grid gap-10 sm:grid-cols-2">
-          <section>
-            <h2 className="mb-3 text-base">Songs</h2>
-            <Songs key={slug} session={session} />
-            {session.bandcamp && <a href={session.bandcamp.url} className="mt-6 inline-block underline underline-offset-4">Listen on Bandcamp</a>}
-          </section>
-          <section>
-            <h2 className="mb-3 text-base">Credits</h2>
-            <dl className="space-y-3">
-              {Object.entries(session.credits).map(([role, name]) => (
-                <div key={role}><dt className="text-sm text-neutral-600">{role}</dt><dd>{name}</dd></div>
-              ))}
-            </dl>
-          </section>
-        </div>
-      </div>
+      {/* the key gives each session a fresh page, so the last video stops */}
+      <SessionView key={slug} session={session} />
 
       <nav aria-label="More sessions" className="mt-20 flex justify-between gap-8 border-t border-neutral-200 pt-6">
         {newer ? <Link to={`/sessions/${newer.slug}`}><span className="block text-sm text-neutral-600">Newer</span>{newer.artist}</Link> : <span />}

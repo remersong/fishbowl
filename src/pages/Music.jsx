@@ -1,9 +1,8 @@
 import { Link } from "react-router";
-import { sessions } from "../sessions.js";
-
-const records = sessions.filter((s) => s.bandcamp);
+import { useSessions } from "../sessions.js";
 
 export default function Music() {
+  const records = useSessions().filter((s) => s.bandcamp);
   return (
     <>
       <title>Music | Fish Bowl</title>
